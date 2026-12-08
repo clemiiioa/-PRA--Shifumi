@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang=fr>
-
-</html>
+<html lang="fr">
 
 <head>
-	<meta charset=UTF-8>
-	<meta name=content=>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Défie l'ordinateur au shifumi et sois le premier à gagner trois manches.">
 	<title>Shifumi</title>
 	<link rel="stylesheet" href="./assets/css/style.css">
 	<script src="./assets/js/script.js" defer></script>
@@ -14,24 +13,84 @@
 <body>
 	<header>
 		<h1>Shifumi</h1>
-		<h4>Aligne-en 3 et c'est gagné !</h4>
+		<p class="subtitle">Le premier à remporter 3 manches gagne la partie.</p>
 	</header>
 	<main>
-		<div class="game">
-			<div class="game-choice">
-				<img src="./assets/svg/hand.svg" alt="">
-			</div>
-			<div class="game-choice">
-				<img src="./assets/svg/rock.svg" alt="">
-			</div>
-			<div class="game-choice">
-				<img src="./assets/svg/scissors.svg" alt="">
-			</div>
-		</div>
-	</main>
-	<footer>
+		<section class="profile-setup" aria-labelledby="profile-heading">
+			<h2 id="profile-heading">Ton profil</h2>
+			<label class="profile-name-label" for="player-name">Pseudo</label>
+			<input id="player-name" name="player-name" type="text" maxlength="16" autocomplete="nickname"
+				value="Joueur">
 
-	</footer>
+			<fieldset class="avatar-fieldset">
+				<legend>Choisis une photo de profil</legend>
+				<div class="avatar-options">
+					<label class="avatar-option">
+						<input type="radio" name="profile-avatar" value="./assets/svg/avatar-1.svg"
+							aria-label="Avatar 1" checked>
+						<img src="./assets/svg/avatar-1.svg" alt="">
+					</label>
+					<label class="avatar-option">
+						<input type="radio" name="profile-avatar" value="./assets/svg/avatar-2.svg"
+							aria-label="Avatar 2">
+						<img src="./assets/svg/avatar-2.svg" alt="">
+					</label>
+					<label class="avatar-option">
+						<input type="radio" name="profile-avatar" value="./assets/svg/avatar-3.svg"
+							aria-label="Avatar 3">
+						<img src="./assets/svg/avatar-3.svg" alt="">
+					</label>
+					<label class="avatar-option">
+						<input type="radio" name="profile-avatar" value="./assets/svg/avatar-4.svg"
+							aria-label="Avatar 4">
+						<img src="./assets/svg/avatar-4.svg" alt="">
+					</label>
+					<label class="avatar-option">
+						<input type="radio" name="profile-avatar" value="./assets/svg/avatar-5.svg"
+							aria-label="Avatar 5">
+						<img src="./assets/svg/avatar-5.svg" alt="">
+					</label>
+				</div>
+			</fieldset>
+
+			<div class="profile-preview" aria-live="polite">
+				<img id="profile-avatar-preview" src="./assets/svg/avatar-1.svg" alt="Photo de profil">
+				<strong id="profile-name-preview">Joueur</strong>
+			</div>
+		</section>
+
+		<section class="scoreboard">
+			<p class="score-text">Score : <span class="player-score" id="player-score">0</span> - <span class="ai-score"
+					id="ai-score">0</span></p>
+		</section>
+
+		<section class="round-panel" aria-live="polite" aria-atomic="true">
+			<p class="round-label">MANCHE EN COURS</p>
+			<p class="round-message" id="round-message">À toi de jouer !</p>
+			<p class="round-detail" id="round-detail">Choisis pierre, feuille ou ciseaux.</p>
+		</section>
+
+		<section class="choices-section" aria-labelledby="choices-heading">
+			<h2 id="choices-heading">Fais ton choix</h2>
+			<div class="game">
+				<button class="game-choice" type="button" data-choice="rock" aria-label="Jouer pierre">
+					<img src="./assets/svg/rock.svg" alt="" draggable="false">
+					<span>Pierre</span>
+				</button>
+				<button class="game-choice" type="button" data-choice="paper" aria-label="Jouer feuille">
+					<img src="./assets/svg/hand.svg" alt="" draggable="false">
+					<span>Feuille</span>
+				</button>
+				<button class="game-choice" type="button" data-choice="scissors" aria-label="Jouer ciseaux">
+					<img src="./assets/svg/scissors.svg" alt="" draggable="false">
+					<span>Ciseaux</span>
+				</button>
+			</div>
+		</section>
+
+		<button class="reset-button" id="reset-game" type="button">Recommencer</button>
+		<footer class="game-footer">PIERRE <span>•</span> FEUILLE <span>•</span> CISEAUX</footer>
+	</main>
 </body>
 
 </html>
