@@ -178,11 +178,11 @@ h1 {
 	transform: scale(1.06);
 }
 
-.avatar-option input:checked + img {
+.avatar-option input:checked+img {
 	border-color: var(--accent);
 }
 
-.avatar-option input:focus-visible + img {
+.avatar-option input:focus-visible+img {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 }
